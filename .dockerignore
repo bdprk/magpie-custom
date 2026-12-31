@@ -1,0 +1,12 @@
+# internal/ 不可排除: web 资源与提示词通过 go:embed 整目录嵌入二进制
+.git
+.github
+dist
+# The binary embeds these two; the rest is the website.
+site/*
+!site/embed.go
+!site/linkcomments.js
+build
+magpie.app
+/*.md
+.DS_Store
