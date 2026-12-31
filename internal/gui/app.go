@@ -406,21 +406,7 @@ func Run(version string, showMain bool, link string) error {
 	if stopBesideElevated() {
 		return nil
 	}
-	// Windows: the app opened from Downloads (or the Desktop, or a zip)
-	// opens the copy installed in the user's programs folder, putting
-	// itself there first, and Open at login opens that one from now on.
-	// The first time, it asks where (installdir_windows.go).
-	askInstallFolder()
-	if from, to := update.Settle(); to != "" {
-		err := update.Forward(from, to)
-		if err == nil {
-			if err := autostart.Repoint(from, to); err != nil {
-				log.Println("open at login:", err)
-			}
-			return nil
-		}
-		log.Println("install:", err)
-	}
+	// Custom portable build: do not forward Desktop launches to the installed magpie.exe.
 	// A restart to update on a Mac or Linux started this one beside the
 	// magpie before, which hands it the gateway (handover.go).
 	startExe, _ = update.Executable()
@@ -984,7 +970,7 @@ func singleInstance(h *host) *application.SingleInstanceOptions {
 // instanceID is the single instance's id, the config dir's.
 func instanceID() string {
 	sum := sha256.Sum256([]byte(settings.Dir()))
-	return "ai.usemagpie.app.i" + hex.EncodeToString(sum[:6])
+	return "ai.usemagpie.app.custom.i" + hex.EncodeToString(sum[:6])
 }
 
 // flap plays trayFlap on the tray icon, a frame every 30ms as they were

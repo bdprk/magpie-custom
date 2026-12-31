@@ -13,6 +13,7 @@ This repository is a personal customization of [yetone/magpie](https://github.co
 - The built-in plugins `sessions`, `skydive` and `otel` are not registered. Claude Desktop, Claude Science and the Claude Code helper entries are omitted from the built-in agent list.
 - Lightweight mode is always on (`Settings.LightweightOn` returns true).
 - Upstream update checks are disabled unless `MAGPIE_CUSTOM_UPDATE_FEED` is set.
+- Windows builds run portably: launching the executable does not copy it into a programs folder or forward to an installed `magpie.exe`, and the single-instance id uses a `.custom` suffix so it does not collide with the upstream app.
 
 ### External memory bridge
 
@@ -37,7 +38,7 @@ This repository is a personal customization of [yetone/magpie](https://github.co
 Requires Go 1.26 or newer. From the repository root on Windows:
 
 ```sh
-go build -tags "production grpcnotrace" -trimpath -ldflags="-s -w -X main.version=v0.1.8108-custom.1" -o magpie-custom.exe .
+go build -tags "production grpcnotrace" -trimpath -ldflags="-s -w -X main.version=v0.1.8108-custom.2" -o magpie-custom.exe .
 ```
 
 The UI assets are embedded from `internal/gui/assets`, so the binary is self-contained. The upstream GitHub Actions workflows were removed from this repository because they build, sign and publish through the upstream release pipeline.
