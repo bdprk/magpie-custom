@@ -37,7 +37,7 @@ import (
 
 // PartnersURL is where the list is kept; MAGPIE_PARTNERS moves it, and
 // MAGPIE_PARTNERS=off keeps to none.
-const PartnersURL = "https://usemagpie.ai/api/partners"
+const PartnersURL = ""
 
 // KindPartner is a partner's Kind: the add sheet lists them apart.
 const KindPartner Kind = "partner"

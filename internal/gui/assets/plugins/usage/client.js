@@ -29,6 +29,7 @@ magpie.plugin("usage", (ctx) => {
     </span>
     <span class="usage-cost" id="usageCost"></span>
   </div>
+  <div class="usage-pane" id="boardPane" hidden></div>
   <div class="usage-pane" id="usagePane">
     <div class="us-year" id="usageYear" hidden>
       <button id="usageStory" type="button" aria-haspopup="dialog">
@@ -157,7 +158,9 @@ magpie.plugin("usage", (ctx) => {
   </div>
 `,
     mount() { mountUsageFolds(); },
-    open() { return loadUsage(true).catch((e) => status(e.message, "err")); },
+    open() {
+      return loadUsage(true).catch((e) => status(e.message, "err"));
+    },
     refresh(again) {
       // on the Overview, where the allowances are, coming back is opening them (#1588)
       if (again && usageTab === "usage") quotasOpened();

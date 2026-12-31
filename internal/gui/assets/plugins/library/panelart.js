@@ -181,17 +181,5 @@ function libTabs(few, n = () => "", more = []) {
     ["mcp", t("MCP servers") + n("mcp")],
     ["skills", t("Skills") + n("skills")],
   ];
-  return few ? all : [
-    ...all,
-    ["hooks", t("Hooks") + n("hooks")],
-    ["env", t("Environment variables") + n("env")],
-    ["subagents", t("Subagents") + n("subagents")],
-    ["commands", t("Slash commands") + n("commands")],
-    ["rules", t("Rules") + n("rules")],
-    ["plugins", t("Claude plugins") + n("plugins")],
-    ["rtk", "RTK"],
-    ["bili", "billion-context"],
-    ["ctxmode", "context-mode"],
-    ...more,
-  ];
+  return few ? all : [...all, ...more];
 }

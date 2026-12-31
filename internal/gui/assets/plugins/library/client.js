@@ -1746,7 +1746,6 @@ magpie.plugin("library", (ctx) => {
     if (few) return libTabs(few, n);
     const off = untaken();
     return libTabs(few, n, [
-      ...(hasPi() ? [["pi", t("Pi packages")]] : []),
       ...(hasOmp() ? [["omp", t("omp plugins")]] : []),
     ]).filter(([id]) => !off.has(id) || id === askedTab);
   }
@@ -2103,6 +2102,7 @@ magpie.plugin("library", (ctx) => {
     return out;
   }
   function renderMemory(body) {
+    if (window.renderMemlogPage) { window.renderMemlogPage(body); return; }
     // with no agent here nothing reads the summary in its instructions: the
     // agents are another computer's, and reach memory through Magpie Memory
     const here = !agentless();
@@ -5033,7 +5033,7 @@ magpie.plugin("library", (ctx) => {
   // Discover, the market. The part picked is kept for each tab; one with
   // nothing to show falls back to the library's list, the pick kept for
   // when it has.
-  const PARTS = { mcp: ["router", "servers", "found", "discover"], skills: ["router", "library", "found", "discover"] };
+  const PARTS = { mcp: ["router", "servers", "found"], skills: ["router", "library", "found"] };
   const PART_KEY = { mcp: "magpie.mcpPart", skills: "magpie.skillPart" };
   const partOf = { mcp: "router", skills: "router" };
   for (const k in PARTS) try { const p = localStorage.getItem(PART_KEY[k]); if (PARTS[k].includes(p)) partOf[k] = p; } catch {}
@@ -5144,7 +5144,6 @@ magpie.plugin("library", (ctx) => {
     const count = partCount;
     const parts = [["router", t("MCP router")], ["servers", t("In the library") + count(lib.servers.length)]];
     if (found.length || native.length) parts.push(["found", t("In your agents") + count(found.length + nativeN)]);
-    parts.push(["discover", t("Discover")]);
     const part = partsBar(body, "mcp", parts, "servers");
     // an agent's file magpie couldn't read is said on every part
     body.append(mcpFileProblems());
@@ -10398,7 +10397,6 @@ magpie.plugin("library", (ctx) => {
     const found = agentless() ? [] : foundShown(), same = agentless() ? [] : sameShown();
     const parts = [["router", t("Skill router")], ["library", t("In the library") + partCount(lib.skills.length)]];
     if (!agentless() && (lib.partial || found.length || same.length || native.length)) parts.push(["found", t("In your agents") + partCount(found.length + same.length + nativeN)]);
-    parts.push(["discover", t("Discover")]);
     const part = partsBar(body, "skills", parts, "library");
     if (part !== "library") skillRoute = "";
     if (part === "router") {
@@ -16793,8 +16791,7 @@ magpie.plugin("library", (ctx) => {
   if (askedLibLink) { libParams.delete("libshared"); history.replaceState(history.state, "", "?" + libParams + location.hash); }
   if ((libParams.get("mode") || "window") !== "window") askedLibLink = "";
 
-  // Work › Artifacts, the pages agents made (artifacts.js)
-  ctx.slots.add("page", artifactsPage());
+  // Artifacts removed in custom build
 
   ctx.slots.add("page", {
     key: "library",

@@ -2669,7 +2669,7 @@ const WorkingWindow = 272000
 // webview kept for good holds what its page drew while hidden (~20 MB a
 // minute on Windows under steady requests, #2515), but each opening then
 // waited for the page to load again.
-func (s Settings) LightweightOn() bool { return s.Lightweight != nil && *s.Lightweight }
+func (s Settings) LightweightOn() bool { return true }
 
 // Capped is a model's window n under ContextCap: no longer than it, and
 // as it was when the cap is off, is longer than n, or n is not known (0).

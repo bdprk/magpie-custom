@@ -481,10 +481,6 @@ func onMachine(home, cfg string) []*Agent { return dropMoved(onMachineAll(home, 
 // onMachineAll is onMachine with every built-in.
 func onMachineAll(home, cfg string) []*Agent {
 	return append([]*Agent{
-		claude(home),
-		ccHaha(home),
-		claudeDesktop(home),
-		claudeScience(),
 		codex(home),
 		gemini(home),
 		agy(home),

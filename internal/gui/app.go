@@ -612,17 +612,23 @@ func Run(version string, showMain bool, link string) error {
 	// lightweight mode on or off without opening Settings (LockUrLep on X).
 	// Wails has turned the tick by the time it is told; one that couldn't be
 	// saved is turned back, and the window opens on Settings
-	items.light.OnClick(func(c *application.Context) {
-		on := c.IsChecked()
-		go func() {
-			if err := setLightweight(on); err != nil {
-				log.Printf("lightweight mode: %v", err)
-				onLight()
-				h.ShowMain("settings")
-			}
-		}()
-	})
-	onLight = func() { application.InvokeSync(func() { items.light.SetChecked(settings.Shared().LightweightOn()) }) }
+	if items.light != nil {
+		items.light.OnClick(func(c *application.Context) {
+			on := c.IsChecked()
+			go func() {
+				if err := setLightweight(on); err != nil {
+					log.Printf("lightweight mode: %v", err)
+					onLight()
+					h.ShowMain("settings")
+				}
+			}()
+		})
+	}
+	onLight = func() {
+		if items.light != nil {
+			application.InvokeSync(func() { items.light.SetChecked(settings.Shared().LightweightOn()) })
+		}
+	}
 	// the gateway paused, or resumed, without quitting (gatewaypause.go);
 	// what couldn't be done opens the window on Settings, which says it
 	pause.OnClick(func(*application.Context) {
@@ -1304,7 +1310,9 @@ type trayMenuItems struct{ open, light, pause, version, restart, quit *applicati
 // rebuilt the tray's own NSMenu, so it alone was spared.
 func labelTray(it trayMenuItems, l trayLabels) {
 	it.open.SetLabel(l.open)
-	it.light.SetLabel(l.light)
+	if it.light != nil {
+		it.light.SetLabel(l.light)
+	}
 	it.pause.SetLabel(l.pause)
 	it.version.SetLabel(l.version)
 	it.restart.SetLabel(l.restart)
@@ -1321,7 +1329,6 @@ func labelTray(it trayMenuItems, l trayLabels) {
 func layTrayMenu(menu *application.Menu, l trayLabels, light bool) trayMenuItems {
 	var it trayMenuItems
 	it.open = menu.Add(l.open)
-	it.light = menu.AddCheckbox(l.light, light)
 	menu.AddSeparator()
 	it.pause = menu.Add(l.pause)
 	menu.AddSeparator()

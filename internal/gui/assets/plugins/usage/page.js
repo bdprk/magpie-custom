@@ -5647,8 +5647,8 @@ function ledSaid(p, model) {
   return part;
 }
 
-const USAGE_TABS = [["usage", "Overview"], ["requests", "Requests"], ["sessions", "Sessions"], ["context", "Context"]];
-let usageTab = "usage";
+const USAGE_TABS = [["board", "Token 用量"], ["usage", "账号额度"]];
+let usageTab = "board";
 try { const k = localStorage.getItem("magpie.usageTab"); if (USAGE_TABS.some(([id]) => id === k)) usageTab = k; } catch {}
 let sessAgent = "all";
 let sessQuery = "";
@@ -5811,10 +5811,18 @@ function renderUsageTab() {
   }
   slide(seg, "usageTab");
   const on = usageTab === "sessions";
+  const isBoard = usageTab === "board";
   // the Context tab has its own range, in its pane
-  $("#period").hidden = on || usageTab === "context";
+  $("#period").hidden = on || usageTab === "context" || isBoard;
+  $("#usageRefresh").hidden = isBoard;
+  $("#usageCost").hidden = isBoard;
   $("#sessRange").hidden = !on;
   $("#ctxRange").hidden = usageTab !== "context";
+  const bp = $("#boardPane");
+  if (bp) {
+    bp.hidden = !isBoard;
+    if (isBoard && window.mountTokenBoard) window.mountTokenBoard(bp);
+  }
   $("#usagePane").hidden = usageTab !== "usage";
   if (usageTab === "usage") {
     renderUsageYear();

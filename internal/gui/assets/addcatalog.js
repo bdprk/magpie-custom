@@ -238,7 +238,7 @@ window.drawCatalog = function (tiles, query, at = sheetAt) {
   // partners pay to be listed first, under a heading that says so; who
   // they are comes from usemagpie.ai (internal/provider/partners.go), and
   // each may name the languages it is shown in
-  const partners = providers.presets.filter((p) => p.kind === "partner" && partnerShown(p) && (hit(p) || partnerNote(p).toLowerCase().includes(f)));
+  const partners = [];
   if (partners.length) {
     any = true;
     const grid = section("Partners", "magpie's sponsors");

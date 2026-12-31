@@ -237,4 +237,5 @@ func memoryRoutes(mux *http.ServeMux) {
 		}
 		memoryChanged(rw)
 	})
+	memlogRoutes(mux)
 }

@@ -25,7 +25,9 @@ const REMOTE_EVERY = 30e3;
 // page puts its Install and catalog sections right after the list too
 // (agentabout.js), and a second section, with a head of its own, was
 // drawn under them on the next render.
-window.remoteAgents = function (anchor) {
+window.remoteAgents = function () {};
+/* disabled remote computers in custom build
+window.remoteAgents_orig = function (anchor) {
   if (!anchor?.isConnected) return;
   let sec = anchor.parentElement.querySelector(":scope > .remote-agents");
   if (!sec) {
@@ -45,16 +47,8 @@ window.remoteAgents = function (anchor) {
       if (remoteSeen) for (const s of document.querySelectorAll(".remote-agents")) paintRemote(s, remoteSeen);
     });
 };
-
-// the computer a caller is on, as its calls say: another magpie's name, a
-// client a proxy here passed on, else the name found for its address
-const remoteDevice = (c) => c.via ? c.via : c.fwd ? t("{client} via {proxy}", { client: c.fwd, proxy: c.addr }) : c.device || c.addr;
-
-// The Agents page's tabs: This computer, its own list, and Other
-// computers, with how many there are. The tab picked is kept; beside the
-// sidebar the tabs are its rows under Agents (app.js navSubs), drawn again
-// here as they change: app.js watches only the pages it knew at start.
-NAV_SUBS.agents = () => $("#view-agents .ra-head > .lib-tabs");
+*/
+// NAV_SUBS.agents disabled in custom build
 let raTab = "here";
 try { if (localStorage.getItem("magpie.agentsTab") === "others") raTab = "others"; } catch {}
 function agentTabs(page) {
