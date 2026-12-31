@@ -33,6 +33,10 @@ Thanks to [Kimi](https://usemagpie.ai/go/kimi/readme) for supporting magpie and 
 
 <br>
 
+> **Custom Windows build.** This repository is a personal customization of [yetone/magpie](https://github.com/yetone/magpie), based on upstream v0.1.8108. The list of changes is in [docs/custom-build.md](docs/custom-build.md), and the Windows binary is published on the [Releases](../../releases) page. Upstream downloads, install scripts and badges below refer to the original project.
+
+<br>
+
 ## Is magpie for you?
 
 Each agent keeps its model in its own file, in its own format, with its own keys and base URLs. A subscription you pay for works in one agent and nowhere else. magpie puts all of that behind one app and one local gateway:
